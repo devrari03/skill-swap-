@@ -193,6 +193,23 @@ header {
   color: var(--muted);
   white-space: nowrap;
 }
+.unique-code {
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: 8px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
 .balance-chip {
   display: inline-flex;
   align-items: center;
@@ -1700,6 +1717,7 @@ th {
       <div class="brand-group">
         <span class="brand" id="brandLogo">SkillSwap</span>
         <span class="roll-badge">Roll No: 2601030047</span>
+        <span class="unique-code">ID: M7X9-B4</span>
         <span class="balance-chip" id="headerBalanceChip" aria-live="polite">0 cr</span>
       </div>
       <div class="header-controls">
@@ -2017,7 +2035,7 @@ th {
       { id: "m4", name: "Liam O'Connor" },
       { id: "m5", name: "Sofia Novak" },
       { id: "m6", name: "Kenji Sato" },
-      { id: "m7", name: "Mayank" }
+      { id: "M7", name: "Mayank" }
     ];
 
     const slotAt = (id, offsetMs) => ({ id, start: now + offsetMs });
@@ -2223,7 +2241,7 @@ th {
     addSeedBooking("SS-100011", "o14", "s14c", "m6", "Booked", -4 * HOUR_MS);
 
     return {
-      currentMemberId: "m7",
+      currentMemberId: "M7",
       members,
       offers,
       bookings,
