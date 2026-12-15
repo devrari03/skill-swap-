@@ -200,16 +200,6 @@ header {
   color: var(--accent);
   white-space: nowrap;
 }
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  white-space: nowrap;
-}
 .balance-chip {
   display: inline-flex;
   align-items: center;
@@ -1762,6 +1752,16 @@ th {
   const STORAGE_KEY = "skillswap_v3";
   const PROFILE_KEY = "skillswap_profile_v1";
   const THEME_KEY = "skillswap_theme";
+  const PROFILE_MEMBER_ID = "M7";
+  const DEMO_MEMBER_CODES = new Map([
+    ["M1", "A1B2-C3"],
+    ["M2", "D4E5-F6"],
+    ["M3", "G7H8-J9"],
+    ["M4", "K2L3-N4"],
+    ["M5", "P5Q6-R7"],
+    ["M6", "T8U9-V1"],
+    [PROFILE_MEMBER_ID, "M7X9-B4"]
+  ]);
   const HOUR_MS = 3600 * 1000;
   const MIN_MS = 60 * 1000;
   const DAY_MS = 24 * HOUR_MS;
@@ -2035,7 +2035,7 @@ th {
       { id: "m4", name: "Liam O'Connor" },
       { id: "m5", name: "Sofia Novak" },
       { id: "m6", name: "Kenji Sato" },
-      { id: "M7", name: "Mayank", uniqueCode: "M7X9-B4" }
+      { id: PROFILE_MEMBER_ID, name: "Mayank" }
     ];
 
     const slotAt = (id, offsetMs) => ({ id, start: now + offsetMs });
@@ -2241,7 +2241,7 @@ th {
     addSeedBooking("SS-100011", "o14", "s14c", "m6", "Booked", -4 * HOUR_MS);
 
     return {
-      currentMemberId: "M7",
+      currentMemberId: PROFILE_MEMBER_ID,
       members,
       offers,
       bookings,
@@ -2263,7 +2263,11 @@ th {
       if (!m || typeof m !== "object" || typeof m.id !== "string" || typeof m.name !== "string") return null;
       if (!m.id || !m.name.trim() || memberIds.has(m.id)) return null;
       memberIds.add(m.id);
-      members.push({ id: m.id, name: m.name });
+      const member = { id: m.id, name: m.name };
+      if (typeof m.uniqueCode === "string" && m.uniqueCode === DEMO_MEMBER_CODES.get(m.id.toUpperCase())) {
+        member.uniqueCode = m.uniqueCode;
+      }
+      members.push(member);
     }
     if (members.length === 0) return null;
 
@@ -2956,6 +2960,7 @@ th {
 
   function renderHeader(ctx) {
     const me = ctx.memberById.get(state.currentMemberId) || state.members[0];
+    const memberId = me.id.toUpperCase();
     const myBal = ctx.balanceByMemberId.get(me.id) ?? 0;
 
     const select = document.getElementById("memberSelect");
@@ -2968,7 +2973,7 @@ th {
     );
 
     const avatarEl = document.getElementById("memberAvatar");
-    if (userProfile.avatar && state.currentMemberId === "m7") {
+    if (userProfile.avatar && memberId === PROFILE_MEMBER_ID) {
       avatarEl.replaceChildren(el("img", { src: userProfile.avatar, alt: "", className: "avatar-img" }));
     } else {
       avatarEl.textContent = initials(me.name);
@@ -2976,10 +2981,7 @@ th {
     const rollEl = document.querySelector(".roll-badge");
     if (rollEl) rollEl.textContent = `Roll No: ${userProfile.roll || "2601030047"}`;
     const codeEl = document.querySelector(".unique-code");
-    if (codeEl) {
-      const member = members.find(m => m.id === state.currentMemberId);
-      codeEl.textContent = member ? `ID: ${member.uniqueCode}` : "ID: M7X9-B4";
-    }
+    if (codeEl) codeEl.textContent = `ID: ${DEMO_MEMBER_CODES.get(memberId) ?? memberId}`;
     const chip = document.getElementById("headerBalanceChip");
     chip.replaceChildren(svgIcon("coin", 15), `${myBal} cr`);
 
@@ -3152,7 +3154,7 @@ th {
       el("div", { className: "hero-side" },
         el("div", { className: "hero-avatar" },
           el("span", { className: "hero-avatar-ring" },
-            (me.id === "m7" && userProfile.avatar)
+            (me.id.toUpperCase() === PROFILE_MEMBER_ID && userProfile.avatar)
               ? el("img", { src: userProfile.avatar, alt: `${me.name} profile photo`, className: "avatar-img" })
               : initials(me.name)
           )
