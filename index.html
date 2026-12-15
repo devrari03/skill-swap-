@@ -2035,7 +2035,7 @@ th {
       { id: "m4", name: "Liam O'Connor" },
       { id: "m5", name: "Sofia Novak" },
       { id: "m6", name: "Kenji Sato" },
-      { id: "M7", name: "Mayank" }
+      { id: "M7", name: "Mayank", uniqueCode: "M7X9-B4" }
     ];
 
     const slotAt = (id, offsetMs) => ({ id, start: now + offsetMs });
@@ -2975,6 +2975,11 @@ th {
     }
     const rollEl = document.querySelector(".roll-badge");
     if (rollEl) rollEl.textContent = `Roll No: ${userProfile.roll || "2601030047"}`;
+    const codeEl = document.querySelector(".unique-code");
+    if (codeEl) {
+      const member = members.find(m => m.id === state.currentMemberId);
+      codeEl.textContent = member ? `ID: ${member.uniqueCode}` : "ID: M7X9-B4";
+    }
     const chip = document.getElementById("headerBalanceChip");
     chip.replaceChildren(svgIcon("coin", 15), `${myBal} cr`);
 
